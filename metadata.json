@@ -1,0 +1,6 @@
+{
+  "name": "Ecommerce Tracking Lab",
+  "description": "An ecommerce store featuring 3 products, interactive GA4 dataLayer event tracker, real-time analytics inspector, and ecommerce tracking guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
