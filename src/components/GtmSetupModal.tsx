@@ -9,7 +9,7 @@ interface GtmSetupModalProps {
 export const GtmSetupModal: React.FC<GtmSetupModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
-  const [gtmId, setGtmId] = useState('GTM-DEMO123');
+  const [gtmId, setGtmId] = useState('GTM-PS82FTZ8');
   const [ga4Id, setGa4Id] = useState('G-DEMO45678');
   const [copiedScript, setCopiedScript] = useState(false);
   const [isInjected, setIsInjected] = useState(false);
