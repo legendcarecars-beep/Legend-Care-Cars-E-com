@@ -1,26 +1,30 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Product, PageView } from '../types';
-import { CATEGORIES, BRANDS } from '../data/products';
+import { PRODUCTS, CATEGORIES, BRANDS } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { logEcommerceEvent, logTrackingEvent } from '../utils/tracking';
 import { Search, Filter, SlidersHorizontal, ArrowUpDown, RefreshCcw, Layers } from 'lucide-react';
 
 interface ProductGridProps {
-  products: Product[];
-  selectedCategory: string;
-  onSelectCategory: (cat: string) => void;
+  products?: Product[];
+  selectedCategory?: string;
+  initialCategory?: string;
+  onSelectCategory?: (cat: string) => void;
   onSelectProduct: (product: Product, index: number) => void;
-  onQuickAddToCart: (product: Product, index: number) => void;
+  onQuickAddToCart?: (product: Product, index: number) => void;
+  onAddToCart?: (product: Product) => void;
   listName?: string;
   listId?: string;
 }
 
 export const ProductGrid: React.FC<ProductGridProps> = ({
-  products,
-  selectedCategory,
+  products = PRODUCTS,
+  selectedCategory: propCategory,
+  initialCategory = 'All',
   onSelectCategory,
   onSelectProduct,
   onQuickAddToCart,
+  onAddToCart,
   listName = 'Main Catalog',
   listId = 'cat_main'
 }) => {
@@ -28,11 +32,37 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
   const [selectedBrand, setSelectedBrand] = useState('All');
   const [maxPrice, setMaxPrice] = useState(2500);
   const [sortBy, setSortBy] = useState<'featured' | 'price_low' | 'price_high' | 'rating' | 'newest'>('featured');
+  const [currentCategory, setCurrentCategory] = useState(propCategory || initialCategory || 'All');
+
+  useEffect(() => {
+    if (propCategory) {
+      setCurrentCategory(propCategory);
+    } else if (initialCategory) {
+      setCurrentCategory(initialCategory);
+    }
+  }, [propCategory, initialCategory]);
+
+  const handleCategorySelect = (cat: string) => {
+    setCurrentCategory(cat);
+    if (onSelectCategory) {
+      onSelectCategory(cat);
+    }
+  };
+
+  const handleAddToCart = (product: Product, index: number) => {
+    if (onQuickAddToCart) {
+      onQuickAddToCart(product, index);
+    } else if (onAddToCart) {
+      onAddToCart(product);
+    }
+  };
+
+  const productList = products || PRODUCTS || [];
 
   // Filter products based on search, category, brand, and maxPrice
   const filteredProducts = useMemo(() => {
-    return products.filter((p) => {
-      const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
+    return productList.filter((p) => {
+      const matchesCategory = currentCategory === 'All' || p.category === currentCategory;
       const matchesBrand = selectedBrand === 'All' || p.brand === selectedBrand;
       const matchesPrice = p.price <= maxPrice;
       const matchesSearch =
@@ -49,7 +79,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
       if (sortBy === 'newest') return b.id.localeCompare(a.id);
       return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
     });
-  }, [products, selectedCategory, selectedBrand, maxPrice, searchTerm, sortBy]);
+  }, [productList, currentCategory, selectedBrand, maxPrice, searchTerm, sortBy]);
 
   // Log search event when user types in search box
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -69,7 +99,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
     if (filteredProducts.length > 0) {
       logEcommerceEvent('view_item_list', {
         item_list_id: listId,
-        item_list_name: `${listName} - ${selectedCategory}`,
+        item_list_name: `${listName} - ${currentCategory}`,
         items: filteredProducts.slice(0, 12).map((p, idx) => ({
           item_id: p.id,
           item_name: p.name,
@@ -81,10 +111,10 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
         }))
       });
     }
-  }, [selectedCategory, selectedBrand, maxPrice, sortBy, listName, listId]);
+  }, [currentCategory, selectedBrand, maxPrice, sortBy, listName, listId]);
 
   const resetFilters = () => {
-    onSelectCategory('All');
+    handleCategorySelect('All');
     setSelectedBrand('All');
     setMaxPrice(2500);
     setSearchTerm('');
@@ -158,9 +188,9 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
-            onClick={() => onSelectCategory(cat)}
+            onClick={() => handleCategorySelect(cat)}
             className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-              selectedCategory === cat
+              currentCategory === cat
                 ? 'bg-slate-900 text-white shadow-md shadow-slate-900/10'
                 : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
             }`}
@@ -174,8 +204,8 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
       <div className="flex items-center justify-between text-xs text-slate-500 px-1">
         <div>
           Showing <span className="font-bold text-slate-900">{filteredProducts.length}</span> of{' '}
-          <span className="font-semibold text-slate-700">{products.length}</span> products
-          {selectedCategory !== 'All' && <span> in <strong className="text-blue-600">{selectedCategory}</strong></span>}
+          <span className="font-semibold text-slate-700">{productList.length}</span> products
+          {currentCategory !== 'All' && <span> in <strong className="text-blue-600">{currentCategory}</strong></span>}
         </div>
         <div className="text-[11px] font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
           List: {listId}
@@ -205,7 +235,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
               product={product}
               index={idx}
               onSelectProduct={onSelectProduct}
-              onQuickAddToCart={onQuickAddToCart}
+              onQuickAddToCart={(p) => handleAddToCart(p, idx)}
             />
           ))}
         </div>

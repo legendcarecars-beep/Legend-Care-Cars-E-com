@@ -5,7 +5,7 @@ import { logEcommerceEvent } from '../utils/tracking';
 import { ArrowRight, Sparkles, Tag, ShieldCheck, Truck, RefreshCw } from 'lucide-react';
 
 interface HeroBannerProps {
-  onSelectPromotion: (promo: Promotion, category?: string) => void;
+  onSelectPromotion?: (promo: Promotion, category?: string) => void;
   onNavigate: (page: PageView, category?: string) => void;
 }
 
@@ -35,7 +35,11 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ onSelectPromotion, onNav
         { item_id: 'promo_hero', item_name: primaryPromo.promotion_name, price: 0 }
       ]
     });
-    onSelectPromotion(primaryPromo, primaryPromo.targetCategory);
+    if (onSelectPromotion) {
+      onSelectPromotion(primaryPromo, primaryPromo.targetCategory);
+    } else {
+      onNavigate('shop', primaryPromo.targetCategory);
+    }
   };
 
   return (
