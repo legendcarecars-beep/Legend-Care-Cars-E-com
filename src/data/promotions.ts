@@ -1,0 +1,40 @@
+import { Promotion } from '../types';
+
+export const PROMOTIONS: Promotion[] = [
+  {
+    promotion_id: 'promo_summer_tech_2026',
+    promotion_name: 'Summer Tech Megaleap Sale',
+    creative_name: 'hero_blue_gradient_banner',
+    creative_slot: 'homepage_hero_top',
+    title: 'Up to 30% Off Next-Gen Workstation Tech',
+    subtitle: 'Upgrade your productivity setup with high-performance audio, keyboards, monitors, and laptops.',
+    badge: 'Limited Time Offer',
+    image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80',
+    ctaText: 'Explore Flash Sale',
+    targetCategory: 'Computers & Laptops',
+  },
+  {
+    promotion_id: 'promo_audio_spatial_2026',
+    promotion_name: 'Audiophile Spatial Sound Fest',
+    creative_name: 'audio_spotlight_card',
+    creative_slot: 'homepage_middle_grid_1',
+    title: 'Immersive Spatial Audio Headsets',
+    subtitle: 'Active Adaptive ANC & Lossless High-Res Wireless Streaming.',
+    badge: 'Editor Choice',
+    image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80',
+    ctaText: 'Shop Headphones',
+    targetCategory: 'Audio & Electronics',
+  },
+  {
+    promotion_id: 'promo_creators_oled_2026',
+    promotion_name: 'QD-OLED 240Hz Display Revolution',
+    creative_name: 'display_tech_banner',
+    creative_slot: 'homepage_middle_grid_2',
+    title: 'Precision Color 4K OLED Displays',
+    subtitle: 'True Black 400 contrast with 0.03ms response time for gaming & video production.',
+    badge: 'Trending Now',
+    image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80',
+    ctaText: 'View Monitors',
+    targetCategory: 'Displays & Monitors',
+  },
+];

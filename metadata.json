@@ -1,6 +1,8 @@
 {
-  "name": "Ecommerce Tracking Lab",
-  "description": "An ecommerce store featuring 3 products, interactive GA4 dataLayer event tracker, real-time analytics inspector, and ecommerce tracking guide.",
+  "name": "Marketing Store",
+  "description": "A modern eCommerce website with 24 products, 8 pages, and complete GA4, GTM (GTM-PS82FTZ8), and Meta Pixel tracking telemetry.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
